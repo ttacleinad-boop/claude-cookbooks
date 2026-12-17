@@ -27,9 +27,11 @@ jobs:
     steps:
       - name: Set PR number
         id: pr-number
+        env:
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "number=${{ inputs.pr_number }}" >> $GITHUB_OUTPUT
+            echo "number=$INPUT_PR_NUMBER" >> $GITHUB_OUTPUT
           else
             echo "number=${{ github.event.pull_request.number }}" >> $GITHUB_OUTPUT
           fi
